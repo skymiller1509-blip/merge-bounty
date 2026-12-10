@@ -1,0 +1,43 @@
+# Copy to .github/workflows/merge-bounty.yml in the repository that has bounties.
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   MERGE_BOUNTY_RELEASER_SECRET  S... secret of the releaser key you registered
+# Variables:
+#   MERGE_BOUNTY_CONTRACT_ID      C... MergeBounty contract
+#
+# Why pull_request_target: PRs from forks don't get secrets under `pull_request`.
+# This workflow never checks out or runs PR code; it only reads the PR event,
+# so the releaser secret is not exposed to contributors. Keep it that way:
+# do NOT add actions/checkout of the PR head to this workflow.
+name: Merge Bounty
+
+on:
+  pull_request_target:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Merged PR to (re)process, e.g. after the contributor added their bounty line
+        required: true
+
+permissions:
+  pull-requests: write   # comment the payout on the PR
+  issues: read
+  contents: read
+
+concurrency:
+  group: merge-bounty-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    environment: merge-bounty   # optional: add required reviewers here for a human gate
+    steps:
+      - uses: YOUR_GITHUB_USER/merge-bounty/action@main   # pin to a commit SHA in production
+        with:
+          contract_id: ${{ vars.MERGE_BOUNTY_CONTRACT_ID }}
+          releaser_secret: ${{ secrets.MERGE_BOUNTY_RELEASER_SECRET }}
+          network: testnet
+          pr_number: ${{ inputs.pr_number }}
