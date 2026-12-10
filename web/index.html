@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merge Bounty · issue bounties that pay on merge</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">⇢◉</span>
+        <div>
+          <h1>Merge Bounty</h1>
+          <p>Put money on a GitHub issue. It pays out when the fixing PR is merged.</p>
+        </div>
+      </div>
+      <div class="wallet">
+        <span id="network" class="pill">testnet</span>
+        <button id="connect">Connect wallet</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="banner" class="banner" hidden></div>
+
+      <section class="card">
+        <h2>Fund an issue</h2>
+        <form id="fund-form">
+          <label>Repository <input name="repo" placeholder="owner/name" required pattern="[A-Za-z0-9._-]+/[A-Za-z0-9._-]+" /></label>
+          <label>Issue # <input name="issue" type="number" min="1" required /></label>
+          <label>Amount (<span data-symbol>XLM</span>) <input name="amount" type="number" min="0.0000001" step="0.0000001" required /></label>
+          <label>Expires in (days) <input name="days" type="number" min="1" max="366" value="30" required /></label>
+          <button type="submit">Fund bounty</button>
+        </form>
+        <p class="hint">If the issue already has an open bounty, your amount is added to it as a top-up. You can get it back if the bounty expires unpaid or the maintainer cancels.</p>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2>Bounties</h2>
+          <button id="refresh" class="ghost">Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>#</th><th>Issue</th><th>Amount</th><th>Funders</th><th>Expires</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="bounties"><tr><td colspan="7">Loading…</td></tr></tbody>
+        </table>
+      </section>
+
+      <details class="card">
+        <summary><h2>Maintainers: register a repository</h2></summary>
+        <form id="repo-form">
+          <label>Repository <input name="repo" placeholder="owner/name" required /></label>
+          <label>Releaser address <input name="releaser" placeholder="G… (the key your GitHub Action signs with)" required /></label>
+          <label>Challenge window (hours) <input name="hours" type="number" min="0" max="336" value="0" required /></label>
+          <button type="submit">Register (signs as maintainer)</button>
+        </form>
+        <p class="hint">
+          Then commit <code>.github/merge-bounty.json</code> with <code>{"contract": "C…", "owner": "G…your address"}</code>
+          so funders see a <span class="ok">verified</span> badge, and add the workflow from <code>examples/merge-bounty.yml</code>.
+        </p>
+      </details>
+    </main>
+
+    <footer>
+      <span id="contract-link"></span>
+      <span>Testnet demo. Not audited. See the README for the trust model.</span>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
