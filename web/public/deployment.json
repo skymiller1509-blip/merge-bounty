@@ -1,0 +1,28 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "contractId": "CCCBGDWCP44XUORQ4IVTGQQO4SVKFWCGPAZFNXV4MBLWKEXWYDCL47MJ",
+  "tokenId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "maintainer": "GCOSSTFTPCYDEUYEDWFKP4CTKN77PVPBQAPTQVDG3CRTYUKHGCXE6CSA",
+  "releaser": "GAXCKEB7672ZODMCZHCW2Z7NXZG4JNR7EPGM623GAMRXFY6NVA7KAFZH",
+  "deployTx": "54c5992818d2ef1fb8a6f11306b687a120493ef54035c2c603b987eade5b4959",
+  "deployedAt": "2026-12-10T20:19:02Z",
+  "demo": {
+    "repo": "merge-bounty/demo",
+    "bounties": [
+      1,
+      2
+    ],
+    "transactions": {
+      "deploy": "54c5992818d2ef1fb8a6f11306b687a120493ef54035c2c603b987eade5b4959",
+      "register_repo": "95a1a0fa84971bb13bc817a4a1f3d9b7f258d0f521002cb248450794e7114ccf",
+      "create_bounty": "7b372a6723e2c2c1af16bad88ad403881f18bf28e4b949d784c43db4c9a249b7",
+      "top_up": "a747fda6bcccf12bfdc485108fcf1ae285d1df7151ba9a7109e2e2edfec15394",
+      "release (GitHub Action)": "d10dd6e837bfb4b3686636358d24573d639fd3d6d46b849607b2a608dc2f1e7d",
+      "create_bounty #2": "2a3bc6a944ddf987030a3d230b855ddcf35d4a2d6c4d02d1d8f9742749990500",
+      "top_up #2": "3f5f1b61657e5f1065531acd7973cf4f977f4aee6c0802808025c9a130dae65d",
+      "cancel #2": "b3b8f1ce832f5d1126af44661d5b886d1360fef957046efc37e8ee64908ef902"
+    }
+  }
+}
