@@ -1,0 +1,39 @@
+name: Merge Bounty
+description: Release a Stellar (Soroban) issue bounty to the contributor when the PR that closes the issue is merged.
+author: Merge Bounty contributors
+branding:
+  icon: git-merge
+  color: purple
+inputs:
+  contract_id:
+    description: MergeBounty contract ID (C...)
+    required: true
+  releaser_secret:
+    description: Secret key (S...) of the repo's releaser account. Store it as an Actions secret, never in the workflow file.
+    required: true
+  network:
+    description: testnet or mainnet
+    default: testnet
+  rpc_url:
+    description: Stellar RPC URL. Defaults to the public testnet RPC; required for mainnet.
+    default: ""
+  github_token:
+    description: Token used to read closing-issue links and comment on the PR. Optional.
+    default: ${{ github.token }}
+  pr_number:
+    description: For manual (workflow_dispatch) runs, the merged PR to process.
+    default: ""
+  comment:
+    description: Set to "false" to skip the PR comment.
+    default: "true"
+  explorer_url:
+    description: Prefix for transaction links in the PR comment.
+    default: ""
+outputs:
+  tx_hashes:
+    description: Comma-separated release transaction hashes
+  result:
+    description: JSON array with one outcome per closed issue
+runs:
+  using: node24
+  main: dist/index.js
